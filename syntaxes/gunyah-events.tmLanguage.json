@@ -1,0 +1,222 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Gunyah Events DSL",
+	"scopeName": "source.gunyah.events",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#preprocessor" },
+		{ "include": "#include" },
+		{ "include": "#unit-header" },
+		{ "include": "#publish" },
+		{ "include": "#subscribe" },
+		{ "include": "#event-fields" },
+		{ "include": "#subscriber-fields" },
+		{ "include": "#lock-annotations" },
+		{ "include": "#selectors" },
+		{ "include": "#c-types" },
+		{ "include": "#priority-values" },
+		{ "include": "#numbers" },
+		{ "include": "#punctuation" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.gunyah",
+					"begin": "//",
+					"end": "$"
+				}
+			]
+		},
+		"preprocessor": {
+			"patterns": [
+				{
+					"name": "keyword.control.directive.conditional.gunyah",
+					"match": "^\\s*(?:#|%:)\\s*(if|ifdef|ifndef|elif|else|endif)\\b.*$"
+				}
+			]
+		},
+		"include": {
+			"match": "^\\s*(include)\\s+(?:(<)([^>]+)(>)|(\")([^\"]+)(\"))",
+			"captures": {
+				"1": { "name": "keyword.control.directive.include.gunyah" },
+				"2": { "name": "punctuation.definition.string.begin.gunyah" },
+				"3": { "name": "string.quoted.other.ltgt.include.gunyah" },
+				"4": { "name": "punctuation.definition.string.end.gunyah" },
+				"5": { "name": "punctuation.definition.string.begin.gunyah" },
+				"6": { "name": "string.quoted.double.include.gunyah" },
+				"7": { "name": "punctuation.definition.string.end.gunyah" }
+			}
+		},
+		"unit-header": {
+			"match": "^\\s*(interface|module)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+			"captures": {
+				"1": { "name": "keyword.control.unit.gunyah" },
+				"2": { "name": "entity.name.namespace.gunyah" }
+			}
+		},
+		"publish": {
+			"match": "^\\s*(event|handled_event|multi_event|selector_event|setup_event)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+			"captures": {
+				"1": { "name": "keyword.control.event.publish.gunyah" },
+				"2": { "name": "entity.name.function.event.gunyah" }
+			}
+		},
+		"subscribe": {
+			"match": "^\\s*(subscribe)(?:\\s+(optional))?\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+			"captures": {
+				"1": { "name": "keyword.control.event.subscribe.gunyah" },
+				"2": { "name": "storage.modifier.optional.gunyah" },
+				"3": { "name": "entity.name.function.event.gunyah" }
+			}
+		},
+		"event-fields": {
+			"patterns": [
+				{
+					"match": "^\\s*(param|selector|count)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)",
+					"captures": {
+						"1": { "name": "keyword.other.field.gunyah" },
+						"2": { "name": "variable.parameter.gunyah" },
+						"3": { "name": "punctuation.separator.key-value.gunyah" }
+					}
+				},
+				{
+					"match": "^\\s*(return)\\s*(:)\\s*(void)\\b",
+					"captures": {
+						"1": { "name": "keyword.other.field.gunyah" },
+						"2": { "name": "punctuation.separator.key-value.gunyah" },
+						"3": { "name": "support.type.void.gunyah" }
+					}
+				},
+				{
+					"match": "^\\s*(return)\\s*(:)",
+					"captures": {
+						"1": { "name": "keyword.other.field.gunyah" },
+						"2": { "name": "punctuation.separator.key-value.gunyah" }
+					}
+				},
+				{
+					"match": "^\\s*(success)\\s*(:)",
+					"captures": {
+						"1": { "name": "keyword.other.field.gunyah" },
+						"2": { "name": "punctuation.separator.key-value.gunyah" }
+					}
+				}
+			]
+		},
+		"subscriber-fields": {
+			"patterns": [
+				{
+					"match": "^\\s*(handler|unwinder)(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+					"captures": {
+						"1": { "name": "keyword.other.handler.gunyah" },
+						"2": { "name": "entity.name.function.handler.gunyah" }
+					}
+				},
+				{
+					"match": "^\\s*(priority)\\b",
+					"captures": {
+						"1": { "name": "keyword.other.priority.gunyah" }
+					}
+				},
+				{
+					"match": "^\\s*(constant)\\b",
+					"captures": {
+						"1": { "name": "keyword.other.constant.gunyah" }
+					}
+				},
+				{
+					"name": "storage.modifier.gunyah",
+					"match": "\\b(public|noreturn|optional)\\b"
+				}
+			]
+		},
+		"lock-annotations": {
+			"match": "\\b(acquire|release|require|exclude)_[A-Za-z0-9_]+\\b",
+			"name": "support.function.lock.gunyah"
+		},
+		"selectors": {
+			"begin": "\\[",
+			"end": "\\]",
+			"name": "meta.selector.gunyah",
+			"beginCaptures": {
+				"0": { "name": "punctuation.section.selector.begin.gunyah" }
+			},
+			"endCaptures": {
+				"0": { "name": "punctuation.section.selector.end.gunyah" }
+			},
+			"patterns": [
+				{
+					"name": "constant.language.selector.gunyah",
+					"match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+				},
+				{
+					"name": "keyword.operator.range.gunyah",
+					"match": "\\.\\.\\."
+				},
+				{ "include": "#numbers" },
+				{ "include": "#comments" }
+			]
+		},
+		"c-types": {
+			"patterns": [
+				{
+					"name": "storage.modifier.gunyah",
+					"match": "\\b(const|volatile|_Atomic)\\b"
+				},
+				{
+					"name": "support.type.c.gunyah",
+					"match": "\\b(?:void|bool|_Bool|u?int(?:8|16|32|64)_t|s?size_t|uintptr_t|intptr_t|ptrdiff_t|char|unsigned|signed|long|short|int|float|double|[A-Za-z_][A-Za-z0-9_]*_t)\\b"
+				},
+				{
+					"name": "keyword.operator.pointer.gunyah",
+					"match": "\\*"
+				},
+				{
+					"name": "keyword.operator.arrow.gunyah",
+					"match": "->"
+				}
+			]
+		},
+		"priority-values": {
+			"name": "constant.language.priority.gunyah",
+			"match": "\\b(min|max|first|last|default)\\b"
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.hex.gunyah",
+					"match": "(?<![A-Za-z0-9_])[+-]?0[xX][0-9A-Fa-f]+[uU]?(?![A-Za-z0-9_])"
+				},
+				{
+					"name": "constant.numeric.integer.gunyah",
+					"match": "(?<![A-Za-z0-9_])[+-]?[0-9]+[uU]?(?![A-Za-z0-9_])"
+				}
+			]
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.separator.comma.gunyah",
+					"match": ","
+				},
+				{
+					"name": "punctuation.separator.key-value.gunyah",
+					"match": ":"
+				},
+				{
+					"name": "keyword.operator.assignment.gunyah",
+					"match": "="
+				},
+				{
+					"name": "punctuation.definition.parameters.begin.gunyah",
+					"match": "\\("
+				},
+				{
+					"name": "punctuation.definition.parameters.end.gunyah",
+					"match": "\\)"
+				}
+			]
+		}
+	}
+}

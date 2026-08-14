@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+.github/**
+node_modules/**
+test/**
+.gitignore
+*.vsix
+install.sh
+package-lock.json
+CONTRIBUTING.md
+SECURITY.md
+media/icon-source.svg

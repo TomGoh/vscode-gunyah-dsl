@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title">
+  <title id="title">Gunyah Events DSL</title>
+  <path fill="#DF4D68" d="M3 1.25h6.25L13 5v8.75c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V2.25c0-.55.45-1 1-1Z"/>
+  <path fill="#FF97A9" d="M9.25 1.25V4c0 .55.45 1 1 1H13L9.25 1.25Z"/>
+  <circle cx="8" cy="9.35" r="1.05" fill="#FFF"/>
+  <g fill="none" stroke="#FFF" stroke-linecap="round">
+    <path d="M6.25 7.55a2.6 2.6 0 0 0 0 3.6M9.75 7.55a2.6 2.6 0 0 1 0 3.6" stroke-width="1.15"/>
+    <path d="M4.85 6.4a4.25 4.25 0 0 0 0 5.9M11.15 6.4a4.25 4.25 0 0 1 0 5.9" stroke-width="1" opacity=".72"/>
+  </g>
+</svg>

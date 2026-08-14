@@ -1,0 +1,128 @@
+{
+	"name": "gunyah-dsl",
+	"displayName": "Gunyah DSL",
+	"description": "Syntax highlighting and Go to Definition for Gunyah hypervisor DSLs: typed (.tc), hypercalls (.hvc), and events (.ev).",
+	"icon": "media/icon.png",
+	"version": "0.3.0",
+	"publisher": "JoseWu",
+	"author": {
+		"name": "Haoze Wu",
+		"email": "wuhaoze@kylinos.cn",
+		"url": "https://github.com/TomGoh"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/TomGoh/vscode-gunyah-dsl.git"
+	},
+	"homepage": "https://github.com/TomGoh/vscode-gunyah-dsl",
+	"bugs": {
+		"url": "https://github.com/TomGoh/vscode-gunyah-dsl/issues"
+	},
+	"license": "BSD-3-Clause",
+	"private": true,
+	"main": "./extension.js",
+	"extensionKind": [
+		"workspace"
+	],
+	"scripts": {
+		"check": "node --check extension.js && node --check indexer.js",
+		"test": "node --test",
+		"vscode:prepublish": "npm run check && npm test",
+		"package:vsix": "vsce package --no-dependencies",
+		"list:vsix": "vsce ls --no-dependencies"
+	},
+	"activationEvents": [
+		"onLanguage:gunyah-typed",
+		"onLanguage:gunyah-hypercall",
+		"onLanguage:gunyah-events"
+	],
+	"engines": {
+		"vscode": "^1.74.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"galleryBanner": {
+		"color": "#151B2D",
+		"theme": "dark"
+	},
+	"pricing": "Free",
+	"keywords": [
+		"gunyah",
+		"hypervisor",
+		"dsl",
+		"typed",
+		"hypercall",
+		"events"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "gunyah-typed",
+				"aliases": [
+					"Gunyah Typed DSL",
+					"gunyah-tc"
+				],
+				"extensions": [
+					".tc"
+				],
+				"configuration": "./language-configuration/typed.json",
+				"icon": {
+					"light": "./icons/tc.svg",
+					"dark": "./icons/tc.svg"
+				}
+			},
+			{
+				"id": "gunyah-hypercall",
+				"aliases": [
+					"Gunyah Hypercall DSL",
+					"gunyah-hvc"
+				],
+				"extensions": [
+					".hvc"
+				],
+				"configuration": "./language-configuration/hypercall.json",
+				"icon": {
+					"light": "./icons/hvc.svg",
+					"dark": "./icons/hvc.svg"
+				}
+			},
+			{
+				"id": "gunyah-events",
+				"aliases": [
+					"Gunyah Events DSL",
+					"gunyah-ev"
+				],
+				"extensions": [
+					".ev"
+				],
+				"configuration": "./language-configuration/events.json",
+				"icon": {
+					"light": "./icons/ev.svg",
+					"dark": "./icons/ev.svg"
+				}
+			}
+		],
+		"grammars": [
+			{
+				"language": "gunyah-typed",
+				"scopeName": "source.gunyah.typed",
+				"path": "./syntaxes/gunyah-typed.tmLanguage.json"
+			},
+			{
+				"language": "gunyah-hypercall",
+				"scopeName": "source.gunyah.hypercall",
+				"path": "./syntaxes/gunyah-hypercall.tmLanguage.json"
+			},
+			{
+				"language": "gunyah-events",
+				"scopeName": "source.gunyah.events",
+				"path": "./syntaxes/gunyah-events.tmLanguage.json"
+			}
+		]
+	},
+	"devDependencies": {
+		"@vscode/vsce": "^3.9.2",
+		"ovsx": "^1.1.1"
+	}
+}

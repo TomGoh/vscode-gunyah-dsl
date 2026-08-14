@@ -1,0 +1,37 @@
+{
+	"comments": {
+		"lineComment": "//"
+	},
+	"brackets": [
+		["{", "}"],
+		["[", "]"],
+		["(", ")"],
+		["<", ">"]
+	],
+	"autoClosingPairs": [
+		{ "open": "{", "close": "}" },
+		{ "open": "[", "close": "]" },
+		{ "open": "(", "close": ")" },
+		{ "open": "<", "close": ">" },
+		{ "open": "\"", "close": "\"", "notIn": ["string"] }
+	],
+	"surroundingPairs": [
+		["{", "}"],
+		["[", "]"],
+		["(", ")"],
+		["<", ">"],
+		["\"", "\""]
+	],
+	"wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\]\\{\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
+	"indentationRules": {
+		"increaseIndentPattern": "^\\s*(interface|module|event|handled_event|multi_event|selector_event|setup_event|subscribe)\\b.*$",
+		"decreaseIndentPattern": "^\\s*(interface|module|event|handled_event|multi_event|selector_event|setup_event|subscribe|#endif|#else|#elif)\\b"
+	},
+	"folding": {
+		"offSide": true,
+		"markers": {
+			"start": "^\\s*#\\s*if",
+			"end": "^\\s*#\\s*endif"
+		}
+	}
+}

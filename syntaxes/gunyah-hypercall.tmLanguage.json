@@ -1,0 +1,119 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Gunyah Hypercall DSL",
+	"scopeName": "source.gunyah.hypercall",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#preprocessor" },
+		{ "include": "#define-header" },
+		{ "include": "#properties" },
+		{ "include": "#params" },
+		{ "include": "#type-constructors" },
+		{ "include": "#primitive-types" },
+		{ "include": "#reserved" },
+		{ "include": "#numbers" },
+		{ "include": "#punctuation" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.gunyah",
+					"begin": "//",
+					"end": "$"
+				}
+			]
+		},
+		"preprocessor": {
+			"patterns": [
+				{
+					"name": "keyword.control.directive.conditional.gunyah",
+					"match": "^\\s*(?:#|%:)\\s*(if|ifdef|ifndef|elif|else|endif|include|define|undef)\\b"
+				}
+			]
+		},
+		"define-header": {
+			"match": "\\b(define)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(hypercall)\\b",
+			"captures": {
+				"1": { "name": "keyword.control.define.gunyah" },
+				"2": { "name": "entity.name.function.hypercall.gunyah" },
+				"3": { "name": "storage.type.hypercall.gunyah" }
+			}
+		},
+		"properties": {
+			"patterns": [
+				{
+					"match": "\\b(call_num)\\b",
+					"name": "keyword.other.property.gunyah"
+				},
+				{
+					"match": "\\b(vendor_hyp_call|sensitve_return|sensitive_return)\\b",
+					"name": "keyword.other.property.gunyah"
+				}
+			]
+		},
+		"params": {
+			"patterns": [
+				{
+					"match": "\\b(input|output)\\b",
+					"name": "keyword.other.direction.gunyah"
+				}
+			]
+		},
+		"reserved": {
+			"match": "\\b(res0|res1)\\b",
+			"name": "variable.language.reserved.gunyah"
+		},
+		"type-constructors": {
+			"patterns": [
+				{
+					"match": "\\b(bitfield|structure|union|enumeration|object|type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+					"captures": {
+						"1": { "name": "storage.type.aggregate.gunyah" },
+						"2": { "name": "entity.name.type.gunyah" }
+					}
+				}
+			]
+		},
+		"primitive-types": {
+			"name": "support.type.primitive.gunyah",
+			"match": "\\b(?:[su]int(?:8|16|32|64|ptr)|bool|char|size|[su]register)\\b"
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.hex.gunyah",
+					"match": "\\b0[xX][0-9A-Fa-f]+[uU]?\\b"
+				},
+				{
+					"name": "constant.numeric.binary.gunyah",
+					"match": "\\b0[bB][01]+[uU]?\\b"
+				},
+				{
+					"name": "constant.numeric.integer.gunyah",
+					"match": "\\b[0-9]+[uU]?\\b"
+				}
+			]
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"name": "punctuation.terminator.statement.gunyah",
+					"match": ";"
+				},
+				{
+					"name": "punctuation.separator.comma.gunyah",
+					"match": ","
+				},
+				{
+					"name": "punctuation.section.block.begin.gunyah",
+					"match": "\\{"
+				},
+				{
+					"name": "punctuation.section.block.end.gunyah",
+					"match": "\\}"
+				}
+			]
+		}
+	}
+}

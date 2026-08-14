@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title">
+  <title id="title">Gunyah Hypercall DSL</title>
+  <path fill="#078990" d="M3 1.25h6.25L13 5v8.75c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V2.25c0-.55.45-1 1-1Z"/>
+  <path fill="#52D8CF" d="M9.25 1.25V4c0 .55.45 1 1 1H13L9.25 1.25Z"/>
+  <rect x="6.75" y="6.1" width="1" height="6.2" rx=".5" fill="#FFF" opacity=".42"/>
+  <path fill="#FFF" d="M4.1 8.4h5.15L8 7.15l.95-.95 2.9 2.9-2.9 2.9L8 11.05l1.25-1.25H4.1V8.4Z"/>
+</svg>
